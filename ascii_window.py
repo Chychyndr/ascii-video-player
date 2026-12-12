@@ -33,9 +33,10 @@ class GlyphCache:
     def quantize_color(self, color: np.ndarray) -> tuple[int, int, int]:
         step = self.color_step
 
-        r = int(color[0] // step * step + step // 2)
-        g = int(color[1] // step * step + step // 2)
-        b = int(color[2] // step * step + step // 2)
+        # Convert uint8 channels before arithmetic to avoid overflow.
+        r = int(color[0]) // step * step + step // 2
+        g = int(color[1]) // step * step + step // 2
+        b = int(color[2]) // step * step + step // 2
 
         return min(r, 255), min(g, 255), min(b, 255)
 
